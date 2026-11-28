@@ -12,6 +12,10 @@
 - 纯标准库，无第三方依赖。
 - 摘要统一 SHA-256，链哈希 = SHA256(prev_chain_hash + seq + kind + digest + payload)。
 - 账本只追加不删除；核验失败必须显式报告断裂位置，不静默吞掉。
+- 链校验含序号连续性：seq 必须等于账位（防串接歧义下的补偿性篡改）。
+
+# 生长记录 2026-11-29：verify_chain 补序号连续性校验（串接歧义补偿篡改破口）；
+#                      新增 MCP 门面（mcp_server/），双形态分流随长随开放
 """
 
 from __future__ import annotations
@@ -138,9 +142,16 @@ class AnchorLedger:
         return list(self._records)
 
     def verify_chain(self) -> VerificationReport:
-        """按序重放全链，校验链接续与摘要一致。"""
+        """按序重放全链，校验序号连续、链接续与摘要一致。"""
         prev = _GENESIS_PREV
-        for record in self._records:
+        for position, record in enumerate(self._records, start=1):
+            if record.seq != position:
+                return VerificationReport(
+                    chain_ok=False,
+                    length=len(self._records),
+                    broken_seq=record.seq,
+                    detail=f"seq={record.seq} 处序号不连续（应为 {position}）",
+                )
             expect = _digest(
                 prev + str(record.seq) + record.kind + record.digest + record.payload_digest
             )

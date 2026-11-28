@@ -147,5 +147,31 @@ class TestSelftestDomain(unittest.TestCase):
         self.assertIn("在册: True", text)
 
 
+class TestCompensatingTamperDomain(unittest.TestCase):
+    """域六：补偿性篡改检出（串接歧义破口回归）。
+
+    定宽 hex 摘要夹变长字段存在串接歧义：把 seq=1/kind="23x" 改成
+    seq=12/kind="3x" 可拼出同一串接串。若链校验不查序号连续性，
+    补偿性篡改将逃过重放；修复后必须报断裂。
+    """
+
+    def test_seq_continuity_checked(self):
+        gate = eg.EvidenceGate()
+        gate.admit("E1", "23x", {"a": 1})
+        gate.admit("E2", "claim", {"b": 2})
+        record = gate.ledger.get("E1")
+        object.__setattr__(record, "seq", 12)   # 补偿性篡改：seq 1→12
+        object.__setattr__(record, "kind", "3x")  # 变长字段同步补偿
+        report = gate.ledger.verify_chain()
+        self.assertFalse(report.chain_ok)
+        self.assertEqual(report.broken_seq, 12)
+
+    def test_normal_chain_unaffected(self):
+        gate = eg.EvidenceGate()
+        for i in range(3):
+            gate.admit(f"E{i}", "kind-%d" % i, {"i": i})
+        self.assertTrue(gate.ledger.verify_chain().chain_ok)
+
+
 if __name__ == "__main__":
     unittest.main()

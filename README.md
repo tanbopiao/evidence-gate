@@ -38,6 +38,16 @@ python tools/evidence.py verify --id EV-1 --kind claim --payload '{"k":1}'
 python tools/evidence.py chaincheck
 ```
 
+## MCP 门面
+
+内核随长随开放：`mcp_server/` 提供 stdio 门面，八件工具——`admit`（过闸锚定）、`verify`（对外核验）、`verify_chain`（链校验）、`get`（查账）、`records`（账本快照）、`head`（链头）、`to_json`（导出）、`selftest`（自测）。
+
+```bash
+python run_mcp_server.py   # 一键启动 stdio MCP 服务器
+```
+
+门面依赖 `mcp>=1.0`（仅门面需要，内核保持纯标准库）。`server.json` 登记 `io.github.tanbopiao/evidence-gate`。
+
 ## 设计约定
 
 - 纯标准库，无第三方依赖；摘要统一 SHA-256。
@@ -47,7 +57,7 @@ python tools/evidence.py chaincheck
 
 ## 回归
 
-`tests/regression.md` 登记十一条回归铁律（哈希链契约、摘要契约、闸门行为契约、工程契约）。运行：
+`tests/regression.md` 登记十二条回归铁律（哈希链契约、摘要契约、闸门行为契约、工程契约）。运行：
 
 ```bash
 python -m unittest discover -s tests -v
