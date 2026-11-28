@@ -1,2 +1,58 @@
-# evidence-gate
-[ZONGYUAN] 证据闸门/溯源锚定 · L2 真值账本 · Ω₀⊂⊙∞⊂Ω
+# evidence-gate 证据闸门
+
+溯源锚定与真值账本内核：凡过闸必锚定，账本即真值，锚定不可回改。
+
+｜元枢体系 YUANSHU
+
+## 这是什么
+
+一个纯标准库的哈希链锚定账本：把主张、报告、结论等证据以确定性摘要写入只追加的账本，任何回改都会被链校验当场抓获。适合给「谁在什么时候断言了什么」出具可验证的凭证。
+
+## 道统映射
+
+| 道统名 | 内核对象 | 职责 |
+|--------|----------|------|
+| 证据 | `Evidence` | 一条原始主张，摘要对 id/kind/payload 全敏感 |
+| 锚定 | `AnchorLedger.anchor` | 把证据摘要追加进哈希链账本 |
+| 账本 | `AnchorLedger` | 创世 prev=64 个 0、seq 从 1 起、只追加 |
+| 核验 | `verify_chain / verify_evidence` | 全链重放 + 在册性核验，断裂报首断位 |
+
+## 快速开始
+
+```python
+from evidence_gate import EvidenceGate
+
+gate = EvidenceGate()
+gate.admit("EV-001", "claim", {"statement": "预算已审", "amount": 3})
+
+gate.verify("EV-001", "claim", {"statement": "预算已审", "amount": 3}).anchored  # True
+gate.verify("EV-001", "claim", {"statement": "预算已审", "amount": 4}).anchored  # False（篡改检出）
+gate.ledger.verify_chain().chain_ok                                              # True
+```
+
+命令行：
+
+```bash
+python tools/evidence.py anchor --id EV-1 --kind claim --payload '{"k":1}'
+python tools/evidence.py verify --id EV-1 --kind claim --payload '{"k":1}'
+python tools/evidence.py chaincheck
+```
+
+## 设计约定
+
+- 纯标准库，无第三方依赖；摘要统一 SHA-256。
+- 账本只追加：不提供删除、改写、回滚接口。
+- 核验结论只有两类：在册且载荷一致 / 不在册或载荷被篡改，不设第三态。
+- 空载荷不予过闸；同一证据 ID 重复锚定直接拒绝，不覆盖。
+
+## 回归
+
+`tests/regression.md` 登记十一条回归铁律（哈希链契约、摘要契约、闸门行为契约、工程契约）。运行：
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+## 许可证
+
+MIT
