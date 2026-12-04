@@ -64,6 +64,20 @@ python run_mcp_server.py   # 一键启动 stdio MCP 服务器
 python -m unittest discover -s tests -v
 ```
 
+## 审计链检查层（PyPI 包）
+
+本仓同时承载发布到 PyPI 的 [`evidence-gate`](https://pypi.org/project/evidence-gate/) 包源码：针对 GitHub Actions 证据包的确定性审计检查——即使 CI 判绿，证据链缺失、迟到或来源不清也会被当场查出。含完整性检查、证据投影、范围声明与时间戳溯源五个模块，纯标准库、零依赖。
+
+```bash
+pip install evidence-gate
+```
+
+```python
+from evidence_gate import check_completeness, project_github_run
+```
+
+来源说明：审计链检查层源自 PyPI `evidence-gate` 0.1.0（MIT 许可，声明作者 Nick Cunningham），自 0.1.0 起在本仓维护；账本内核（上文 `EvidenceGate` 等）为本仓原创，两者经包入口统一导出。
+
 ## 许可证
 
 MIT

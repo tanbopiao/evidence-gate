@@ -1,0 +1,67 @@
+{
+  "source_sha": "abc123",
+  "claim_time_utc": "2026-05-06T12:00:00Z",
+  "projection_lineage": [
+    {
+      "projected_file": "projected_evidence/supported_claims.json",
+      "source_paths": [
+        "raw_evidence/github/workflow_run.json",
+        "raw_evidence/github/pull_request.json"
+      ]
+    },
+    {
+      "projected_file": "projected_evidence/anchor_refs.json",
+      "source_paths": [
+        "raw_evidence/github/workflow_run.json",
+        "raw_evidence/github/pull_request.json"
+      ]
+    },
+    {
+      "projected_file": "projected_evidence/projected_facts.json",
+      "source_paths": [
+        "raw_evidence/github/workflow_run.json",
+        "raw_evidence/github/pull_request.json",
+        "raw_evidence/github/commit.json"
+      ]
+    },
+    {
+      "projected_file": "projected_evidence/attempt_index.json",
+      "source_paths": [
+        "raw_evidence/github/workflow_run.json"
+      ]
+    },
+    {
+      "projected_file": "projected_evidence/event_timestamps.json",
+      "source_paths": [
+        "raw_evidence/github/workflow_run.json",
+        "raw_evidence/github/pull_request.json"
+      ]
+    },
+    {
+      "projected_file": "projected_evidence/projection_manifest.json",
+      "source_paths": [
+        "raw_evidence/github/workflow_run.json",
+        "raw_evidence/github/pull_request.json",
+        "raw_evidence/github/commit.json"
+      ]
+    },
+    {
+      "projected_file": "projected_evidence/owned_scope.json",
+      "source_paths": [
+        "current_claim.json"
+      ]
+    },
+    {
+      "projected_file": "projected_evidence/boundary_limits.json",
+      "source_paths": [
+        "current_claim.json"
+      ]
+    },
+    {
+      "projected_file": "projected_evidence/honesty_credits.json",
+      "source_paths": [
+        "current_claim.json"
+      ]
+    }
+  ]
+}

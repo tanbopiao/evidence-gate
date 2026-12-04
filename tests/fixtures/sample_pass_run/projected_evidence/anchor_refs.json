@@ -1,0 +1,7 @@
+{
+  "anchor_refs": {
+    "workflow.same_head_sha_preserved": [
+      "raw_evidence/github/workflow_run.json"
+    ]
+  }
+}

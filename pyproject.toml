@@ -1,0 +1,74 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "evidence-gate"
+version = "0.1.0"
+description = "Catches green CI verdicts whose audit trail is missing, late, or unclear."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Nick Cunningham", email = "nick.lee.cunningham@gmail.com" }
+]
+keywords = ["ci", "github-actions", "audit", "provenance", "evidence"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/tanbopiao/evidence-gate"
+Repository = "https://github.com/tanbopiao/evidence-gate"
+Issues = "https://github.com/tanbopiao/evidence-gate/issues"
+Changelog = "https://github.com/tanbopiao/evidence-gate/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+  "ruff>=0.5",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/evidence_gate"]
+
+[tool.hatch.build.targets.sdist]
+exclude = [
+  "/.git",
+  "/.pytest_cache",
+  "/.ruff_cache",
+  "/.venv",
+  "/.build-venv",
+  "/.*-venv",
+  "/dist",
+  "**/__pycache__",
+  "*.pyc",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"mcp_server/*" = ["E", "F", "I", "UP", "B"]
+"tools/*" = ["E", "F", "I", "UP", "B"]
+"test_mcp_server.py" = ["E", "F", "I", "UP", "B"]
+"tests/test_evidence_gate.py" = ["E", "F", "I", "UP", "B"]
+"examples/*" = ["E", "F", "I", "UP", "B"]
+"src/evidence_gate/ledger.py" = ["E", "F", "I", "UP", "B"]
+"run_mcp_server.py" = ["E", "F", "I", "UP", "B"]

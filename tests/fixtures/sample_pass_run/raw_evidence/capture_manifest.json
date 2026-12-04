@@ -1,0 +1,8 @@
+{
+  "claim_time_utc": "2026-05-06T12:00:00Z",
+  "files": [
+    "raw_evidence/github/workflow_run.json",
+    "raw_evidence/github/pull_request.json",
+    "raw_evidence/github/commit.json"
+  ]
+}

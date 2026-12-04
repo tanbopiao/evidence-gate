@@ -1,0 +1,12 @@
+{
+  "projected_files": [
+    "projected_facts.json",
+    "supported_claims.json",
+    "anchor_refs.json",
+    "honesty_credits.json",
+    "owned_scope.json",
+    "boundary_limits.json",
+    "attempt_index.json",
+    "event_timestamps.json"
+  ]
+}

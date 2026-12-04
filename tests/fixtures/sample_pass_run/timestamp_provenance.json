@@ -1,0 +1,14 @@
+{
+  "capture_window_opened_at": "2026-05-06T11:59:00Z",
+  "claim_time_utc": "2026-05-06T12:00:00Z",
+  "capture_window_closed_at": "2026-05-06T12:00:00Z",
+  "raw_github_fetch_times": {
+    "workflow_run": "2026-05-06T11:59:20Z",
+    "pull_request": "2026-05-06T11:59:30Z",
+    "commit": "2026-05-06T11:59:40Z"
+  },
+  "ordering_checks": {
+    "claim_time_inside_capture_window": true,
+    "all_raw_authority_fetched_by_claim_time": true
+  }
+}

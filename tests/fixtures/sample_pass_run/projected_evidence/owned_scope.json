@@ -1,0 +1,7 @@
+{
+  "owned_scope": [
+    "repo:public/example",
+    "workflow_run:1001",
+    "source_sha:abc123"
+  ]
+}
