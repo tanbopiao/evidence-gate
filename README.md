@@ -76,7 +76,11 @@ pip install evidence-gate
 from evidence_gate import check_completeness, project_github_run
 ```
 
-来源说明：审计链检查层源自 PyPI `evidence-gate` 0.1.0（MIT 许可，声明作者 Nick Cunningham），自 0.1.0 起在本仓维护；账本内核（上文 `EvidenceGate` 等）为本仓原创，两者经包入口统一导出。
+来源与沿革（时序留痕，吸收他人理念须保留其生存轨迹）：
+
+- 2026-05-06：审计链检查层以 `evidence-gate` 0.1.0 发布到 PyPI（MIT 许可，声明作者 Nick Cunningham）。其理念——"绿勾不等于完整，证据链缺失、迟到、来源不清都要当场查出"——是独立于本仓账本内核的原创贡献，特此留痕。
+- 2026-11-22：本仓建仓，承载自研账本内核（`EvidenceGate` 哈希链锚定账本与 MCP 门面）。
+- 2026-12-04：两线合流。审计链检查层源码回填入本仓（提交 `3ccb90d`），原作者声明保留，打包配置指向本仓；本仓在其上继续完善：统一包入口导出两版 API、回归并轨（78 例）、接入流水线。
 
 ## 许可证
 
