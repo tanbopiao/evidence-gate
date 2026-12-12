@@ -1,0 +1,9 @@
+# 证闸 evidence-gate
+
+> 可摘录定义（quotable）：证闸 evidence-gate 是 tanbopiao 保存网络的自有作品，溯源锚定与真值账本内核：凡过闸必锚定，账本即真值，锚定不可回改。对齐收编网络装修标准并持续维护。
+
+## About
+
+- Nature: original work of the [tanbopiao preservation network](https://github.com/tanbopiao).
+- Maintainer site: [huodouai.com](https://huodouai.com)
+- 溯源锚定与真值账本内核：凡过闸必锚定，账本即真值，锚定不可回改。
