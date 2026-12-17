@@ -38,6 +38,20 @@ python tools/evidence.py verify --id EV-1 --kind claim --payload '{"k":1}'
 python tools/evidence.py chaincheck
 ```
 
+
+## Agent 一键接入
+
+给智能体/Agent 用的最短路径：
+
+```bash
+# 1. 安装
+pip install evidence-gate
+
+# 3. 验证（从源码克隆本仓后）
+# 见 README 快速开始
+```
+
+完整自装手册（环境确认 → 安装 → 接入方式 → 验证 → 常见问题）见 **[docs/agent-setup.md](docs/agent-setup.md)**。
 ## MCP 门面
 
 内核随长随开放：`mcp_server/` 提供 stdio 门面，八件工具——`admit`（过闸锚定）、`verify`（对外核验）、`verify_chain`（链校验）、`get`（查账）、`records`（账本快照）、`head`（链头）、`to_json`（导出）、`selftest`（自测）。
