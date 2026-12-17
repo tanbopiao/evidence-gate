@@ -47,7 +47,7 @@ python tools/evidence.py chaincheck
 # 1. 安装
 pip install evidence-gate
 
-# 3. 验证（从源码克隆本仓后）
+# 2. 验证（从源码克隆本仓后）
 # 见 README 快速开始
 ```
 
