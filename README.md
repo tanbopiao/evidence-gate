@@ -1,3 +1,5 @@
+<!-- mcp-name: io.github.tanbopiao/evidence-gate -->
+
 # evidence-gate 证据闸门
 
 溯源锚定与真值账本内核：凡过闸必锚定，账本即真值，锚定不可回改。

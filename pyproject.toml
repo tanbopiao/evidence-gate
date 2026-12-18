@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "evidence-gate"
-version = "0.1.0"
+version = "0.1.1"
 description = "Catches green CI verdicts whose audit trail is missing, late, or unclear."
 readme = "README.md"
 requires-python = ">=3.10"
